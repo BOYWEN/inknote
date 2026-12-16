@@ -158,7 +158,7 @@ export function ensureMathJax() {
 function getMeasureHost() {
   if (!measureHost) {
     measureHost = document.createElement('div');
-    measureHost.id = 'texsketch-measure';
+    measureHost.id = 'inknote-measure';
     measureHost.setAttribute('aria-hidden', 'true');
     Object.assign(measureHost.style, {
       position: 'fixed',

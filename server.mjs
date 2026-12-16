@@ -19,7 +19,7 @@ const MIME = {
 };
 
 function openBrowser(url) {
-  if (process.env.TEXSKETCH_NO_OPEN) return;
+  if (process.env.INKNOTE_NO_OPEN) return;
   if (process.platform === 'win32') {
     exec(`start "" "${url}"`);
   } else if (process.platform === 'darwin') {
@@ -80,7 +80,7 @@ server.on('error', (err) => {
 
 server.on('listening', () => {
   const url = `http://${host}:${port}/`;
-  console.log(`TeXSketch 已启动：${url}`);
+  console.log(`InkNote 已启动：${url}`);
   console.log('保持本窗口打开即可使用；关闭窗口或按 Ctrl+C 停止服务。');
   openBrowser(url);
 });

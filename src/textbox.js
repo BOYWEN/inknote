@@ -638,7 +638,7 @@ export async function prepareTextBox(source, style, width, { scale = 2 } = {}) {
 
   const jitter = isTex ? 0 : style.jitter;
   const rng = mulberry32(
-    (hashString('texsketch-text') ^ Math.imul(seed | 0, 2246822519)) >>> 0,
+    (hashString('inknote-text') ^ Math.imul(seed | 0, 2246822519)) >>> 0,
   );
 
   return {

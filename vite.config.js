@@ -8,7 +8,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 function classicSingleFileOutput() {
   let outDir = 'dist';
   return {
-    name: 'texsketch-classic-single-file',
+    name: 'inknote-classic-single-file',
     apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);

@@ -2,7 +2,7 @@ import { PAPER_SIZES, PAPER_STYLES } from './paper.js';
 import { STROKE_TOOLS, TOOL_DEFAULTS, uid } from './scene.js';
 import { normalizeNumberLine } from './numberline.js';
 
-const DB_NAME = 'texsketch-notes';
+const DB_NAME = 'inknote-notes';
 const STORE = 'docs';
 const KEY = 'notebook';
 
@@ -255,7 +255,7 @@ export function downloadDoc(doc) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `texsketch-note-${timestamp()}.json`;
+  a.download = `inknote-note-${timestamp()}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -30,7 +30,7 @@ export function ensureFonts() {
         document.fonts.add(face);
         await face.load();
       } catch (err) {
-        console.warn(`[TeXSketch] 字体 ${family} 加载失败，使用系统回退字体。`, err);
+        console.warn(`[InkNote] 字体 ${family} 加载失败，使用系统回退字体。`, err);
       }
     }),
   );

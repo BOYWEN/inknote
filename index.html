@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#f5f4fa" />
     <meta
       name="description"
-      content="浏览器本地的多页手写 LaTeX 笔记：贴截图、文本框写 LaTeX、数轴、划线涂色画框，自动保存并导出。"
+      content="浏览器本地的多页手写笔记：贴截图、写公式、画数轴与标注，自动保存并导出。"
     />
-    <title>TeXSketch · 手写 LaTeX 笔记</title>
+    <title>InkNote · 手写笔记</title>
     <script>
       // 防止误双击项目根目录的开发入口：file:// 下自动跳到离线单文件版。
       (function () {
@@ -25,7 +25,7 @@
       (function () {
         var shown = false;
         function showBootError(detail) {
-          if (window.__texsketchReady || shown) return;
+          if (window.__inknoteReady || shown) return;
           shown = true;
           var render = function () {
             if (!document.body) {
@@ -33,18 +33,18 @@
               return;
             }
             var box = document.createElement('div');
-            box.id = 'texsketch-boot-error';
+            box.id = 'inknote-boot-error';
             box.setAttribute('role', 'alert');
             box.style.cssText =
               'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#f5f4fa;color:#2d2c38;font-family:"Microsoft YaHei",Arial,sans-serif;text-align:center;line-height:1.8;';
             box.innerHTML =
               '<div style="max-width:540px">' +
               '<div style="font-size:20px;font-weight:700;margin-bottom:8px">页面未能正常初始化</div>' +
-              '<div style="font-size:14px">请改用最新版 Chrome / Edge 打开；或双击项目里的 <b>TeXSketch.cmd</b> 启动本地服务后再访问。</div>' +
-              '<div id="texsketch-boot-detail" style="margin-top:12px;font-size:12px;color:#888;word-break:break-all"></div>' +
+              '<div style="font-size:14px">请改用最新版 Chrome / Edge 打开；或双击项目里的 <b>InkNote.cmd</b> 启动本地服务后再访问。</div>' +
+              '<div id="inknote-boot-detail" style="margin-top:12px;font-size:12px;color:#888;word-break:break-all"></div>' +
               '</div>';
             document.body.appendChild(box);
-            var detailEl = document.getElementById('texsketch-boot-detail');
+            var detailEl = document.getElementById('inknote-boot-detail');
             if (detailEl) {
               detailEl.textContent =
                 (detail ? '错误：' + detail + ' · ' : '') + '浏览器：' + navigator.userAgent;
@@ -52,14 +52,14 @@
           };
           render();
         }
-        window.__texsketchBootOk = function () {
-          var box = document.getElementById('texsketch-boot-error');
+        window.__inknoteBootOk = function () {
+          var box = document.getElementById('inknote-boot-error');
           if (box && box.parentNode) box.parentNode.removeChild(box);
         };
         window.addEventListener('error', function (e) {
           showBootError(e && e.message ? e.message : '');
         });
-        window.__texsketchBootTimer = setTimeout(function () {
+        window.__inknoteBootTimer = setTimeout(function () {
           showBootError('脚本加载超时');
         }, 8000);
       })();
@@ -68,7 +68,7 @@
   <body>
     <noscript>
       <div style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#f5f4fa;color:#2d2c38;font-family:'Microsoft YaHei',Arial,sans-serif;text-align:center;line-height:1.8">
-        <div style="max-width:520px;font-size:14px">此工具需要启用 JavaScript。请使用最新版 Chrome / Edge 打开，或双击项目里的 <b>TeXSketch.cmd</b> 启动本地服务。</div>
+        <div style="max-width:520px;font-size:14px">此工具需要启用 JavaScript。请使用最新版 Chrome / Edge 打开，或双击项目里的 <b>InkNote.cmd</b> 启动本地服务。</div>
       </div>
     </noscript>
     <div id="app">
@@ -91,8 +91,8 @@
             </svg>
           </span>
           <div>
-            <h1 class="brand-name">TeXSketch</h1>
-            <p class="brand-sub">手写 LaTeX 笔记</p>
+            <h1 class="brand-name">InkNote</h1>
+            <p class="brand-sub">手写笔记</p>
           </div>
         </div>
 

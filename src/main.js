@@ -215,9 +215,9 @@ async function render() {
 
   if (!bootDone) {
     bootDone = true;
-    window.__texsketchReady = true;
-    clearTimeout(window.__texsketchBootTimer);
-    if (typeof window.__texsketchBootOk === 'function') window.__texsketchBootOk();
+    window.__inknoteReady = true;
+    clearTimeout(window.__inknoteBootTimer);
+    if (typeof window.__inknoteBootOk === 'function') window.__inknoteBootOk();
   }
 }
 
@@ -885,7 +885,7 @@ async function exportPng() {
     const idx = clamp(pageIndex, 0, doc.pages.length - 1);
     const canvas = await renderPageCanvas(doc.pages[idx], doc.paper, 3);
     const blob = await canvasToBlob(canvas);
-    downloadBlob(blob, `texsketch-page${idx + 1}-${timestamp()}.png`);
+    downloadBlob(blob, `inknote-page${idx + 1}-${timestamp()}.png`);
     showToast(`已导出 PNG · ${canvas.width} × ${canvas.height} px`);
   } catch (err) {
     console.error(err);
@@ -1575,7 +1575,7 @@ async function boot() {
   bindTopbarAndToolbar();
   bindPanels();
   ensureFonts();
-  window.__texsketch = {
+  window.__inknote = {
     doc: () => doc,
     selectedId: () => selectedId,
     tool: () => tool,
