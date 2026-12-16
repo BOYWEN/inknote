@@ -1,0 +1,21 @@
+{
+  "name": "texsketch",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource/xiaolai": "^5.2.1",
+    "excalifont": "^1.0.0",
+    "mathjax": "^3.2.2",
+    "roughjs": "^4.6.6"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
